@@ -1,0 +1,9 @@
+
+name: viamaobus
+description: ViamãoBus - RG Studio
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  google_maps_flutter: ^2.5.0
