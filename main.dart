@@ -1,31 +1,38 @@
+// Copyright 2021, the Flutter project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
 
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:window_size/window_size.dart';
 
-void main() => runApp(const ViamaoBus());
+import 'src/app.dart';
 
-class ViamaoBus extends StatelessWidget {
-  const ViamaoBus({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ViamãoBus',
-      theme: ThemeData(primaryColor: const Color(0xFF0052CC)),
-      home: const MapScreen(),
-    );
-  }
+void main() {
+  setupWindow();
+  runApp(const Bookstore());
 }
 
-class MapScreen extends StatelessWidget {
-  const MapScreen({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('ViamãoBus')),
-      body: const GoogleMap(
-        initialCameraPosition: CameraPosition(
-          target: LatLng(-30.0819, -51.0233), zoom: 13),
-      ),
-    );
+const double windowWidth = 480;
+const double windowHeight = 854;
+
+void setupWindow() {
+  if (!kIsWeb &&
+      (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+    WidgetsFlutterBinding.ensureInitialized();
+    setWindowTitle('Navigation and routing');
+    setWindowMinSize(const Size(windowWidth, windowHeight));
+    setWindowMaxSize(const Size(windowWidth, windowHeight));
+    getCurrentScreen().then((screen) {
+      setWindowFrame(
+        Rect.fromCenter(
+          center: screen!.frame.center,
+          width: windowWidth,
+          height: windowHeight,
+        ),
+      );
+    });
   }
 }
